@@ -75,7 +75,7 @@ th{color:var(--mu);font-weight:500;font-size:13px}
 <div class="card" id="res" hidden>
   <div class="sub">Carat affiché à l’écran</div>
   <div class="big" id="out"></div>
-  <label class="dk"><input type="checkbox" id="dk" checked> 🌙 Facture vert foncé (mode nuit)</label>
+  <label class="dk"><input type="checkbox" id="dk"> 🌙 Facture vert foncé (option, décochée = papier blanc)</label>
   <button id="pdf" type="button" style="margin:6px 0 14px">📄 Enregistrer / envoyer en PDF</button>
   <button id="img" type="button" style="margin:0 0 14px">🖼️ Enregistrer dans l’album photo</button>
   <button id="tkt" type="button" style="margin:0 0 14px">🧾 Ticket pour imprimante</button>
@@ -399,8 +399,8 @@ $('add').onclick=addRow;
 $('go').onclick=calc;
 $('clr').onclick=()=>{hist=[];save();drawHist()};
 addRow();drawHist();drawRecs();
-try{const v=localStorage.getItem('pata_dk');if(v!==null)$('dk').checked=v==='1'}catch(e){}
-$('dk').onchange=()=>{try{localStorage.setItem('pata_dk',$('dk').checked?'1':'0')}catch(e){}};
+try{const v=localStorage.getItem('pata_dk2');if(v!==null)$('dk').checked=v==='1'}catch(e){}
+$('dk').onchange=()=>{try{localStorage.setItem('pata_dk2',$('dk').checked?'1':'0')}catch(e){}};
 $('where').textContent='Gardées sur ce téléphone seulement';
 $('recs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.p!==undefined){recPdf(recs[+b.dataset.p]);return}
